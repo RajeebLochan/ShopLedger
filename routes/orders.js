@@ -96,7 +96,9 @@ router.post('/orders', function (req, res) {
     customer: customerName,
     customerId: customerId,
     paymentMode: paymentMode,
-    status: body.status || 'completed',
+    // Only fulfilment states are accepted here; cancelling goes through
+    // /orders/:id/cancel so stock and khata are restored.
+    status: body.status === 'pending' ? 'pending' : 'completed',
     items: items,
     coupon: rawCoupon,
     subtotal: totals.subtotal,
